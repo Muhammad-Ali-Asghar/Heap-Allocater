@@ -1,0 +1,44 @@
+# Build directories
+build/
+cmake-build-*/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Compiled objects
+*.o
+*.so
+*.a
+*.dylib
+
+# Executables
+test_basic
+test_bandit
+bench_frag
+
+# Stats output
+*.json
+output/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Core dumps
+core
+core.*
+vgcore.*
+
+# Temporary files
+/tmp/
+*.tmp
+
+plan.md
+background.txt

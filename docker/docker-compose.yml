@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  allocator:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: Heap:latest
+    container_name: Heap_allocator
+    volumes:
+      - ./output:/output
+    environment:
+      - AG_STATS_FILE=/output/ag_stats.json
+    command: bench
+
+  # Run tests
+  test:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: Heap:latest
+    command: test
+    profiles:
+      - test
+
+  # Compare policies
+  compare:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: Heap:latest
+    volumes:
+      - ./output:/output
+    command: compare
+    profiles:
+      - compare
+
+  # Interactive shell
+  dev:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: Heap:latest
+    volumes:
+      - ..:/allocator
+      - ./output:/output
+    command: shell
+    stdin_open: true
+    tty: true
+    profiles:
+      - dev
